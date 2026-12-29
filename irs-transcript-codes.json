@@ -1,0 +1,533 @@
+{
+  "schema_version": "2026.1",
+  "source": "Public IRS Document 6209 / Internal Revenue Manual (IRM) reference guidelines",
+  "maintained_by": "PDFWorkpapers Maintainers",
+  "homepage": "https://pdfworkpapers.com/",
+  "tools": {
+    "transcript_codes_lookup": "https://pdfworkpapers.com/irs-transcript-codes/",
+    "csed_calculator": "https://pdfworkpapers.com/irs-csed-calculator/",
+    "transcript_to_excel": "https://pdfworkpapers.com/irs-transcript-to-excel/",
+    "offline_workpaper_app": "https://pdfworkpapers.com/app/"
+  },
+  "updated_at": "2026-12-29",
+  "license": "CC-BY-4.0",
+  "code_count": 57,
+  "transaction_codes": [
+    {
+      "code": "150",
+      "title": "Tax return filed & tax assessed",
+      "category": "filing",
+      "severity": "info",
+      "plainEnglish": "IRS processed the tax return and posted the initial tax liability to the Master File. Establishes the 10-year CSED baseline.",
+      "actionHint": "Verify assessed tax matches Form 1040 Line 24. Assessment date starts the 10-year collection statute (CSED).",
+      "csedImpact": "baseline"
+    },
+    {
+      "code": "290",
+      "title": "Additional tax assessed",
+      "category": "filing",
+      "severity": "warn",
+      "plainEnglish": "Additional tax assessment posted (often from an amended return, math error, or exam). Amount $0.00 usually indicates a technical adjustment or closing code.",
+      "actionHint": "If amount > $0, a separate 10-year CSED applies to the newly assessed portion.",
+      "csedImpact": "baseline"
+    },
+    {
+      "code": "291",
+      "title": "Prior tax assessment reduced (abatement)",
+      "category": "filing",
+      "severity": "ok",
+      "plainEnglish": "IRS reduced a previously assessed tax amount, typically after an amended return (1040-X) or audit reconsideration.",
+      "actionHint": "Confirm the credit matches the expected Form 1040-X adjustment."
+    },
+    {
+      "code": "300",
+      "title": "Additional tax assessed by examination",
+      "category": "audit",
+      "severity": "alert",
+      "plainEnglish": "An IRS audit/examination concluded with an additional tax deficiency assessed against the account.",
+      "actionHint": "Creates a new 10-year CSED on the audit deficiency amount. Check for related TC 320 / 240 penalties.",
+      "csedImpact": "baseline"
+    },
+    {
+      "code": "301",
+      "title": "Tax decreased by examination",
+      "category": "audit",
+      "severity": "ok",
+      "plainEnglish": "IRS examination or appeals reduced previously assessed tax.",
+      "actionHint": "Confirm balance and accrued interest adjust accordingly."
+    },
+    {
+      "code": "599",
+      "title": "Tax return secured / filing requirement satisfied",
+      "category": "filing",
+      "severity": "info",
+      "plainEnglish": "Indicates IRS closed a delinquency investigation or noted the return was secured.",
+      "actionHint": "Confirm TC 150 posts subsequently if a return was filed."
+    },
+    {
+      "code": "976",
+      "title": "Duplicate return posted",
+      "category": "filing",
+      "severity": "warn",
+      "plainEnglish": "A second return (or Form 1040-X) was posted for the same tax period.",
+      "actionHint": "Check whether this is a legitimate 1040-X or potential duplicate filing / identity issue."
+    },
+    {
+      "code": "977",
+      "title": "Amended return (Form 1040-X) received",
+      "category": "filing",
+      "severity": "info",
+      "plainEnglish": "IRS logged receipt of an amended return for processing.",
+      "actionHint": "Allow 16–20 weeks; watch for TC 290/291 and TC 846 once processed."
+    },
+    {
+      "code": "610",
+      "title": "Remittance with return",
+      "category": "payment",
+      "severity": "ok",
+      "plainEnglish": "Payment submitted directly with the tax return.",
+      "actionHint": "Tie out against bank proof of payment."
+    },
+    {
+      "code": "640",
+      "title": "Advance payment of determined deficiency",
+      "category": "payment",
+      "severity": "info",
+      "plainEnglish": "Payment applied toward an exam or proposed deficiency.",
+      "actionHint": "Verify payment posted before interest accrual cutoff."
+    },
+    {
+      "code": "660",
+      "title": "Estimated tax payment",
+      "category": "payment",
+      "severity": "ok",
+      "plainEnglish": "Quarterly Form 1040-ES estimated tax payment credited to the tax year.",
+      "actionHint": "Reconcile all four quarterly ES payments against client bank records."
+    },
+    {
+      "code": "670",
+      "title": "Subsequent payment",
+      "category": "payment",
+      "severity": "ok",
+      "plainEnglish": "Tax payment made after the return was filed (e.g., IRS Direct Pay, EFTPS, or installment payment).",
+      "actionHint": "Confirm exact posting date to verify failure-to-pay penalty calculations."
+    },
+    {
+      "code": "680",
+      "title": "Designated payment of interest",
+      "category": "payment",
+      "severity": "info",
+      "plainEnglish": "Payment specifically designated toward accrued IRS interest.",
+      "actionHint": "Check remaining principal vs. interest balance."
+    },
+    {
+      "code": "700",
+      "title": "Credit applied from prior tax period",
+      "category": "payment",
+      "severity": "ok",
+      "plainEnglish": "Overpayment elected from a prior year return applied to this period.",
+      "actionHint": "Tie to prior year Form 1040 overpayment-to-apply line."
+    },
+    {
+      "code": "706",
+      "title": "Overpayment credit transferred in",
+      "category": "payment",
+      "severity": "info",
+      "plainEnglish": "IRS offset an overpayment from another tax year to pay down a balance on this period.",
+      "actionHint": "Cross-check the offsetting tax year transcript for matching TC 826."
+    },
+    {
+      "code": "766",
+      "title": "Credit to your account (refundable credit)",
+      "category": "payment",
+      "severity": "ok",
+      "plainEnglish": "Refundable tax credit posted (e.g., Additional Child Tax Credit, AOTC, Premium Tax Credit, or Fuel Tax Credit).",
+      "actionHint": "Verify credit amount ties to Form 1040 refundable credit lines."
+    },
+    {
+      "code": "767",
+      "title": "Reduced or removed prior credit",
+      "category": "payment",
+      "severity": "warn",
+      "plainEnglish": "IRS reversed or reduced a previously posted TC 766 credit.",
+      "actionHint": "Check for matching IRS notice (TC 971) explaining the adjustment."
+    },
+    {
+      "code": "768",
+      "title": "Earned Income Credit (EIC)",
+      "category": "payment",
+      "severity": "ok",
+      "plainEnglish": "Earned Income Tax Credit posted to the account. Note: PATH Act holds EIC refunds until mid-February.",
+      "actionHint": "Confirm qualifying children and earned income match Schedule EIC."
+    },
+    {
+      "code": "806",
+      "title": "W-2 or 1099 federal tax withholding",
+      "category": "payment",
+      "severity": "ok",
+      "plainEnglish": "Total federal income tax withheld reported on Form 1040 from W-2s, 1099s, and K-1s.",
+      "actionHint": "Tie out against the Wage & Income Transcript total federal withholding to prevent TC 570 holds."
+    },
+    {
+      "code": "807",
+      "title": "Withholding credit reduced/reversed",
+      "category": "payment",
+      "severity": "alert",
+      "plainEnglish": "IRS reduced or removed claimed federal tax withholding (often after an employer W-2/1099 mismatch).",
+      "actionHint": "Compare claimed withholding against the Wage & Income Transcript immediately."
+    },
+    {
+      "code": "826",
+      "title": "Credit transferred out to another tax period",
+      "category": "refund",
+      "severity": "warn",
+      "plainEnglish": "IRS seized part or all of a refund from this year to cover an unpaid IRS balance in another year.",
+      "actionHint": "Check the destination tax year transcript for matching TC 706."
+    },
+    {
+      "code": "836",
+      "title": "Credit elected to next tax period",
+      "category": "refund",
+      "severity": "info",
+      "plainEnglish": "Taxpayer elected to apply overpayment toward next year’s estimated taxes.",
+      "actionHint": "Record as carryforward estimated tax payment for next year’s return."
+    },
+    {
+      "code": "840",
+      "title": "Manual refund issued",
+      "category": "refund",
+      "severity": "ok",
+      "plainEnglish": "IRS processed a manual (non-automated) refund release.",
+      "actionHint": "Manual refunds are often mailed as paper checks rather than direct deposit."
+    },
+    {
+      "code": "841",
+      "title": "Refund cancelled",
+      "category": "refund",
+      "severity": "warn",
+      "plainEnglish": "A previously issued refund check or direct deposit was rejected/returned to the IRS.",
+      "actionHint": "Verify bank routing/account numbers and watch for a reissued TC 846 paper check."
+    },
+    {
+      "code": "846",
+      "title": "Refund issued",
+      "category": "refund",
+      "severity": "ok",
+      "plainEnglish": "IRS approved and scheduled the refund disbursement on the listed date.",
+      "actionHint": "Direct deposit typically arrives on the TC 846 date; paper checks mail on that date."
+    },
+    {
+      "code": "898",
+      "title": "Refund offset to non-IRS debt (BFS/TOP)",
+      "category": "refund",
+      "severity": "warn",
+      "plainEnglish": "Treasury Offset Program diverted part or all of the refund for past-due state taxes, child support, or federal student loans.",
+      "actionHint": "Call BFS TOP automated line (800-304-3107) to identify the creditor agency."
+    },
+    {
+      "code": "776",
+      "title": "Interest credited to your account",
+      "category": "refund",
+      "severity": "ok",
+      "plainEnglish": "IRS paid overpayment interest on a delayed refund. Taxable as interest income in the year received.",
+      "actionHint": "Flag for next year’s Schedule B / 1099-INT reporting."
+    },
+    {
+      "code": "570",
+      "title": "Additional account action pending (Refund Hold)",
+      "category": "hold",
+      "severity": "alert",
+      "plainEnglish": "Account freeze holding any refund while IRS reviews withholding, income mismatch, identity, or an amended return.",
+      "actionHint": "Look for a paired TC 971 notice date. Compare W-2/1099s against the Wage & Income Transcript; watch for TC 571 to release."
+    },
+    {
+      "code": "571",
+      "title": "Resolved additional account action (Hold Released)",
+      "category": "hold",
+      "severity": "ok",
+      "plainEnglish": "Reverses TC 570 and lifts the account/refund hold.",
+      "actionHint": "Expect TC 846 (refund issued) or final balance adjustment shortly after."
+    },
+    {
+      "code": "810",
+      "title": "Refund freeze",
+      "category": "hold",
+      "severity": "alert",
+      "plainEnglish": "High-priority refund freeze (E-Freeze) triggered by IRS Frivolous Return Program, Identity Verification, or suspicious credit claims.",
+      "actionHint": "Do not re-file. Check IRS online account for verification letters (5071C/4883C) or prepare substantiation docs; watch for TC 811."
+    },
+    {
+      "code": "811",
+      "title": "Removed refund freeze",
+      "category": "hold",
+      "severity": "ok",
+      "plainEnglish": "Lifts a prior TC 810 refund freeze after IRS review or identity verification completes.",
+      "actionHint": "Monitor next weekly cycle for TC 846."
+    },
+    {
+      "code": "971",
+      "title": "Notice issued / Miscellaneous account action",
+      "category": "hold",
+      "severity": "warn",
+      "plainEnglish": "IRS generated an official letter/notice (e.g., CP05, CP14, CP2000, LT11) or logged an installment/POA/CDP action.",
+      "actionHint": "Check the Action Code or date alongside TC 570/420. Request notice copy if client lost the physical letter."
+    },
+    {
+      "code": "420",
+      "title": "Examination of tax return (Audit Open)",
+      "category": "audit",
+      "severity": "alert",
+      "plainEnglish": "Return has been assigned to an IRS Examination group for an active audit.",
+      "actionHint": "Verify POA (Form 2848) is on file, pull full Wage & Income + Return Transcripts, and prepare audit substantiation binder."
+    },
+    {
+      "code": "421",
+      "title": "Closed examination of tax return",
+      "category": "audit",
+      "severity": "ok",
+      "plainEnglish": "IRS examination/audit is closed. Check TC 300/301 for final tax change (or $0 no-change).",
+      "actionHint": "Confirm final closing letter matches transcript assessment."
+    },
+    {
+      "code": "424",
+      "title": "Examination request (Pre-Audit Indicator)",
+      "category": "audit",
+      "severity": "alert",
+      "plainEnglish": "Return has been flagged/referred for potential IRS examination (not yet assigned to an examiner).",
+      "actionHint": "Early warning indicator before TC 420 posts. Review return immediately for red flags or unclaimed income."
+    },
+    {
+      "code": "425",
+      "title": "Reversed TC 424 examination request",
+      "category": "audit",
+      "severity": "ok",
+      "plainEnglish": "IRS cleared the TC 424 audit referral without opening an examination.",
+      "actionHint": "No active audit action required."
+    },
+    {
+      "code": "922",
+      "title": "Review of unreported income (AUR / CP2000)",
+      "category": "audit",
+      "severity": "alert",
+      "plainEnglish": "Automated Underreporter (AUR) system flagged a mismatch between Form 1040 and third-party W-2/1099 filings.",
+      "actionHint": "Export the Wage & Income Transcript to Excel and reconcile every 1099/W-2 line item before responding to CP2000."
+    },
+    {
+      "code": "160",
+      "title": "Failure to file tax return penalty (manual)",
+      "category": "penalty",
+      "severity": "warn",
+      "plainEnglish": "Delinquency penalty assessed for filing after the due date (5% per month up to 25%).",
+      "actionHint": "Check eligibility for First-Time Abate (FTA) if prior 3 tax years were clean."
+    },
+    {
+      "code": "166",
+      "title": "Failure to file penalty (computer-generated)",
+      "category": "penalty",
+      "severity": "warn",
+      "plainEnglish": "Automated late-filing penalty posted when return was filed past deadline with a balance due.",
+      "actionHint": "Evaluate First-Time Abate (IRM 20.1.1.3.3.2.1) or reasonable cause abatement."
+    },
+    {
+      "code": "161",
+      "title": "Failure to file penalty reduced/abated",
+      "category": "penalty",
+      "severity": "ok",
+      "plainEnglish": "IRS abated or reduced a previously assessed late-filing penalty.",
+      "actionHint": "Confirm related interest reduction (TC 197/337) follows."
+    },
+    {
+      "code": "170",
+      "title": "Estimated tax penalty (Form 2210)",
+      "category": "penalty",
+      "severity": "warn",
+      "plainEnglish": "Penalty assessed for underpaying quarterly estimated taxes during the year.",
+      "actionHint": "Check prior-year 100%/110% safe harbor or annualized income installment method on Form 2210."
+    },
+    {
+      "code": "196",
+      "title": "Interest charged for late payment",
+      "category": "penalty",
+      "severity": "warn",
+      "plainEnglish": "Compounded statutory interest assessed on unpaid tax and penalties.",
+      "actionHint": "Interest cannot be abated for reasonable cause, but decreases automatically if underlying tax/penalties are abated."
+    },
+    {
+      "code": "240",
+      "title": "Miscellaneous civil penalty (e.g., Accuracy 20%)",
+      "category": "penalty",
+      "severity": "alert",
+      "plainEnglish": "Civil or accuracy-related penalty (IRC § 6662) assessed, commonly after AUR/CP2000 or examination.",
+      "actionHint": "Review Reference Number for exact penalty type; evaluate reasonable cause defense."
+    },
+    {
+      "code": "276",
+      "title": "Penalty for late payment of tax (FTP)",
+      "category": "penalty",
+      "severity": "warn",
+      "plainEnglish": "Failure-to-pay penalty (0.5%/month, reduced to 0.25%/month under an approved Installment Agreement).",
+      "actionHint": "Check First-Time Abate (FTA) eligibility once the balance is paid or on an approved payment plan."
+    },
+    {
+      "code": "277",
+      "title": "Late payment penalty reduced/abated",
+      "category": "penalty",
+      "severity": "ok",
+      "plainEnglish": "IRS abated or reduced a prior Failure-to-Pay penalty.",
+      "actionHint": "Verify net balance update."
+    },
+    {
+      "code": "480",
+      "title": "Offer in Compromise (OIC) pending",
+      "category": "collection",
+      "severity": "alert",
+      "plainEnglish": "Taxpayer submitted an Offer in Compromise (Form 656). Suspends (tolls) the 10-year CSED while pending — plus 30 days only if rejected (IRC § 6331(k)(1)).",
+      "actionHint": "CSED TOLLING START: Add pending days (TC 480 to TC 481/482/780); add +30 days ONLY if rejected (TC 481), not if withdrawn (TC 482) or accepted (TC 780).",
+      "csedImpact": "tolling_start"
+    },
+    {
+      "code": "481",
+      "title": "Offer in Compromise rejected",
+      "category": "collection",
+      "severity": "warn",
+      "plainEnglish": "IRS rejected the OIC. Ends OIC tolling after the 30-day statutory appeal window (plus any appeal period if appealed).",
+      "actionHint": "CSED TOLLING END: Record exact duration from TC 480 to TC 481 + 30 days (plus any appeal period).",
+      "csedImpact": "tolling_end"
+    },
+    {
+      "code": "482",
+      "title": "Offer in Compromise withdrawn / terminated",
+      "category": "collection",
+      "severity": "info",
+      "plainEnglish": "Taxpayer withdrew a pending Offer in Compromise (or IRS returned/terminated it). Tolling stops on the withdrawal date with NO extra 30-day buffer.",
+      "actionHint": "CSED TOLLING END: Add exact pending duration (TC 480 to TC 482) ONLY — 0 extra buffer days under IRC § 6331(k)(1) / IRM 5.1.19.3.3.",
+      "csedImpact": "tolling_end"
+    },
+    {
+      "code": "780",
+      "title": "Offer in Compromise accepted",
+      "category": "collection",
+      "severity": "ok",
+      "plainEnglish": "IRS formally accepted the Offer in Compromise settlement.",
+      "actionHint": "Maintain 5 years of strict filing and payment compliance or OIC defaults.",
+      "csedImpact": "tolling_end"
+    },
+    {
+      "code": "520",
+      "title": "IRS litigation / Bankruptcy freeze",
+      "category": "collection",
+      "severity": "alert",
+      "plainEnglish": "Account frozen due to Bankruptcy petition (automatic stay), Tax Court, or CDP litigation. Tolls CSED during stay + 6 months for bankruptcy.",
+      "actionHint": "CSED TOLLING START: Verify closing code (e.g., 83/85/88 = Bankruptcy). Bankruptcy adds stay days + 6 months (180 days) to CSED.",
+      "csedImpact": "tolling_start"
+    },
+    {
+      "code": "521",
+      "title": "Removed IRS litigation / Bankruptcy freeze",
+      "category": "collection",
+      "severity": "info",
+      "plainEnglish": "Lifts TC 520 freeze upon bankruptcy discharge/dismissal or litigation resolution.",
+      "actionHint": "CSED TOLLING END: Count days from TC 520 to TC 521 (+ 6 months if bankruptcy).",
+      "csedImpact": "tolling_end"
+    },
+    {
+      "code": "530",
+      "title": "Currently Not Collectible (CNC)",
+      "category": "collection",
+      "severity": "info",
+      "plainEnglish": "IRS paused active levy/collection due to financial hardship. Crucially, CNC does NOT pause the 10-year CSED clock.",
+      "actionHint": "CSED continues running toward expiration while in CNC status; penalties/interest still accrue."
+    },
+    {
+      "code": "531",
+      "title": "Removed Currently Not Collectible status",
+      "category": "collection",
+      "severity": "warn",
+      "plainEnglish": "IRS reactivated collections (usually because a newly filed return showed higher income).",
+      "actionHint": "Re-evaluate CNC financials (Form 433-A/F) or Partial-Pay Installment Agreement."
+    },
+    {
+      "code": "582",
+      "title": "Federal Tax Lien filed (NFTL)",
+      "category": "collection",
+      "severity": "alert",
+      "plainEnglish": "IRS recorded a public Notice of Federal Tax Lien against taxpayer property.",
+      "actionHint": "Check lien withdrawal eligibility (Form 12277) under Direct Debit IA or after payoff."
+    },
+    {
+      "code": "583",
+      "title": "Federal Tax Lien released",
+      "category": "collection",
+      "severity": "ok",
+      "plainEnglish": "IRS released the Notice of Federal Tax Lien (paid in full, bonded, or CSED expired).",
+      "actionHint": "Obtain Form 668(Z) Certificate of Release for credit/title records."
+    },
+    {
+      "code": "608",
+      "title": "Statute expiration write-off (CSED Expired)",
+      "category": "collection",
+      "severity": "ok",
+      "plainEnglish": "10-year Collection Statute Expiration Date (CSED) elapsed and IRS legally wrote off the remaining balance.",
+      "actionHint": "Confirm account balance drops to $0.00."
+    },
+    {
+      "code": "960",
+      "title": "Appointed representative (Form 2848 POA)",
+      "category": "collection",
+      "severity": "info",
+      "plainEnglish": "Power of Attorney (CAF representative) recorded on the account.",
+      "actionHint": "Representative receives copies of IRS notices."
+    }
+  ],
+  "csed_tolling_rules": [
+    {
+      "event_type": "baseline",
+      "statutory_citation": "IRC § 6502(a)",
+      "trigger_codes": "150,290,300",
+      "buffer_days": 0,
+      "rule_summary": "10 calendar years from tax assessment date (Feb 29 clamped to Feb 28 on non-leap years)."
+    },
+    {
+      "event_type": "oic_rejected",
+      "statutory_citation": "IRC § 6331(k)(1); IRM 5.1.19.3.3",
+      "trigger_codes": "480->481",
+      "buffer_days": 30,
+      "rule_summary": "Pending Offer in Compromise suspends CSED plus 30 statutory days ONLY when rejected."
+    },
+    {
+      "event_type": "oic_withdrawn_or_accepted",
+      "statutory_citation": "IRC § 6331(k)(1); IRM 5.1.19.3.3",
+      "trigger_codes": "480->482/780",
+      "buffer_days": 0,
+      "rule_summary": "Pending OIC duration suspends CSED with 0 extra buffer days when withdrawn or accepted."
+    },
+    {
+      "event_type": "bankruptcy",
+      "statutory_citation": "IRC § 6503(h)",
+      "trigger_codes": "520->521",
+      "buffer_days": 180,
+      "rule_summary": "Automatic stay duration plus 6 months (180 days) after bankruptcy stay lifts."
+    },
+    {
+      "event_type": "installment_rejected_or_terminated",
+      "statutory_citation": "IRC § 6331(k)(2); IRM 5.1.19.3.5",
+      "trigger_codes": "971-043/971-063",
+      "buffer_days": 30,
+      "rule_summary": "Pending installment agreement plus 30 days ONLY when rejected or terminated."
+    },
+    {
+      "event_type": "cdp_hearing",
+      "statutory_citation": "IRC § 6330(e)(1)",
+      "trigger_codes": "971-275->971-277",
+      "buffer_days": 0,
+      "rule_summary": "Suspends CSED during Collection Due Process hearing; enforces minimum 90-day remaining floor after final determination."
+    },
+    {
+      "event_type": "overlapping_tolling_merge",
+      "statutory_citation": "IRC § 6502",
+      "trigger_codes": "multiple",
+      "buffer_days": 0,
+      "rule_summary": "Concurrent tolling intervals are merged so overlapping OIC/Bankruptcy/CDP days are never double-counted."
+    }
+  ]
+}

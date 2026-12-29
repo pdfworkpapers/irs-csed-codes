@@ -1,0 +1,8 @@
+event_type,statutory_citation,trigger_codes,buffer_days,rule_summary
+baseline,IRC § 6502(a),"150,290,300",0,10 calendar years from tax assessment date (Feb 29 clamped to Feb 28 on non-leap years).
+oic_rejected,IRC § 6331(k)(1); IRM 5.1.19.3.3,480->481,30,Pending Offer in Compromise suspends CSED plus 30 statutory days ONLY when rejected.
+oic_withdrawn_or_accepted,IRC § 6331(k)(1); IRM 5.1.19.3.3,480->482/780,0,Pending OIC duration suspends CSED with 0 extra buffer days when withdrawn or accepted.
+bankruptcy,IRC § 6503(h),520->521,180,Automatic stay duration plus 6 months (180 days) after bankruptcy stay lifts.
+installment_rejected_or_terminated,IRC § 6331(k)(2); IRM 5.1.19.3.5,971-043/971-063,30,Pending installment agreement plus 30 days ONLY when rejected or terminated.
+cdp_hearing,IRC § 6330(e)(1),971-275->971-277,0,Suspends CSED during Collection Due Process hearing; enforces minimum 90-day remaining floor after final determination.
+overlapping_tolling_merge,IRC § 6502,multiple,0,Concurrent tolling intervals are merged so overlapping OIC/Bankruptcy/CDP days are never double-counted.
